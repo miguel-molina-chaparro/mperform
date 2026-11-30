@@ -25,3 +25,29 @@ model DailyEntry {
 
   @@index([fecha])
 }
+
+/// Un mes del seguimiento de ahorros. Los importes vacios se guardan como null
+/// para distinguir "sin dato" de 0 al exportar a Excel.
+model SavingsMonth {
+  id           String   @id @default(cuid())
+  anio         Int
+  mes          Int
+  comida       Float?
+  luz          Float?
+  agua         Float?
+  gas          Float?
+  coche        Float?
+  gasolina     Float?
+  internet     Float?
+  hipoteca     Float?
+  comunidad    Float?
+  especiales   Float?
+  otros        Float?
+  ingresos     Float?
+  /// Ahorro introducido a mano (meses antiguos sin desglose). Si existe, sustituye a ingresos - gastos.
+  ahorroManual Float?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([anio, mes])
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState } from "react";
 import { format } from "date-fns";
 import { CheckCircle2, Download, FileSpreadsheet, Upload } from "lucide-react";
 import * as XLSX from "xlsx";
@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { importarEntradasAction } from "@/app/actions";
 import { reportarErrorCliente } from "@/lib/reportar-error-cliente";
 import { PageHeader } from "@/components/page-header";
+import { Cifra } from "@/components/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,20 +34,6 @@ import {
 } from "@/lib/importExport";
 
 type Entry = ExportEntry & { id: string; total: number };
-
-function Cifra({ label, valor, color }: { label: string; valor: number; color: string }) {
-  return (
-    <div
-      style={{ "--cifra": color } as CSSProperties}
-      className="rounded-xl bg-[color-mix(in_oklch,var(--cifra),transparent_88%)] p-3"
-    >
-      <p className="font-heading text-2xl font-bold tabular-nums text-[color-mix(in_oklch,var(--cifra),var(--foreground)_30%)]">
-        {valor}
-      </p>
-      <p className="text-xs text-muted-foreground">{label}</p>
-    </div>
-  );
-}
 
 export function ImportExportDashboard({ entries }: { entries: Entry[] }) {
   const [parseResult, setParseResult] = useState<ImportParseResult | null>(null);

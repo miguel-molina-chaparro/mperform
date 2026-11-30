@@ -2,6 +2,12 @@
 
 Aplicacion web personal para seguimiento diario de rendimiento, construida con Next.js, Tailwind CSS, shadcn/ui y Prisma.
 
+Tiene tres secciones:
+
+- **Foco** (`/`): rendimiento diario y hábitos, con estadísticas, sugerencias e importación del Excel de rendimiento.
+- **Hucha** (`/ahorros`): ingresos, gastos por categoría y ahorro mensual, con análisis e importación/exportación del Excel de ahorros (mismas columnas A-R, fórmulas y acumulados).
+- **Forja** (`/gym`): seguimiento del gimnasio (en construcción).
+
 ## Requisitos
 
 - Node.js 20+

@@ -67,10 +67,12 @@ function ChartTooltipContent({
   active,
   payload,
   label,
+  formatValue,
 }: {
   active?: boolean;
-  payload?: Array<{ dataKey?: string | number; value?: number | string }>;
+  payload?: Array<{ dataKey?: string | number; value?: number | string; color?: string }>;
   label?: string | number;
+  formatValue?: (value: number) => string;
 }) {
   const { config } = useChart();
   if (!active || !payload?.length) return null;
@@ -81,12 +83,18 @@ function ChartTooltipContent({
       <div className="grid gap-1">
         {payload.map((entry) => {
           const key = String(entry.dataKey ?? "");
+          const valor = Number(entry.value);
           return (
             <div key={key} className="flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                {formatValue && entry.color ? (
+                  <span className="size-2 rounded-full" style={{ backgroundColor: entry.color }} />
+                ) : null}
                 {config[key]?.label ?? key}
               </span>
-              <span className="font-medium">{Number(entry.value).toFixed(2)}</span>
+              <span className="font-medium tabular-nums">
+                {formatValue ? formatValue(valor) : valor.toFixed(2)}
+              </span>
             </div>
           );
         })}

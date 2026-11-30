@@ -1,18 +1,13 @@
 "use server";
 
-import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import {
-  NoAutorizadoError,
-  borrarSesionCookie,
-  crearSesionCookie,
-  requireSession,
-} from "@/lib/auth-session";
+import { borrarSesionCookie, crearSesionCookie, requireSession } from "@/lib/auth-session";
 import { eliminarEntrada, guardarEntrada, sobrescribirEntradasDeFecha } from "@/lib/data";
+import { mensajeDeError, type ActionResult } from "@/lib/errores-accion";
 import type { ImportEntryInput } from "@/lib/importExport";
 import { log, medir, serializarError } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
@@ -22,10 +17,6 @@ import {
   rutaSegura,
   textosIguales,
 } from "@/lib/session-token";
-
-export type ActionResult<T = undefined> =
-  | { ok: true; data: T }
-  | { ok: false; message: string };
 
 type GuardarEntradaInput = {
   fecha: string;
@@ -39,50 +30,6 @@ type GuardarEntradaInput = {
   social: boolean;
   nf: number;
 };
-
-// En produccion Next oculta el mensaje de los errores lanzados en una Server Action,
-// asi que se traducen aqui a un mensaje que el cliente pueda mostrar.
-// Los errores de uso (sesion, validacion) se registran como warn; los de infraestructura como error.
-function mensajeDeError(error: unknown, contexto: string): string {
-  const evento = `accion.${contexto}.fallo`;
-
-  if (error instanceof NoAutorizadoError) {
-    log.warn(evento, { motivo: "sin_sesion" });
-    return error.message;
-  }
-  if (error instanceof z.ZodError) {
-    log.warn(evento, {
-      motivo: "validacion",
-      problemas: error.issues.map((i) => ({ campo: i.path.join("."), mensaje: i.message })),
-    });
-    return error.issues[0]?.message ?? "Datos no validos";
-  }
-  if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    if (error.code === "P2025") {
-      log.warn(evento, { motivo: "no_existe" });
-      return "La entrada ya no existe.";
-    }
-    if (error.code === "P2021") {
-      log.error(evento, {
-        motivo: "faltan_migraciones",
-        ayuda: "Ejecuta `npx prisma migrate deploy` contra la base de datos de este entorno.",
-        error,
-      });
-      return "La base de datos no tiene las tablas creadas (faltan migraciones).";
-    }
-  }
-  if (error instanceof Prisma.PrismaClientInitializationError) {
-    log.error(evento, { motivo: "sin_conexion_bd", error });
-    return "No se pudo conectar a la base de datos.";
-  }
-  if (error instanceof Error && error.message === "Fecha invalida") {
-    log.warn(evento, { motivo: "fecha_invalida" });
-    return error.message;
-  }
-
-  log.error(evento, { motivo: "inesperado", error });
-  return "Error inesperado en el servidor.";
-}
 
 async function ipCliente(): Promise<string | undefined> {
   const h = await headers();

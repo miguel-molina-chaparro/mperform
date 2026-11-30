@@ -134,6 +134,42 @@
   --sidebar-ring: oklch(0.7 0.19 290 / 60%);
 }
 
+/*
+ * Cada seccion tiene su propio acento. Se aplica en el contenedor de la app y en <html>
+ * (para menus y popovers que se renderizan fuera). --primary y --ring se repiten porque
+ * las variables que dependen de otras se resuelven donde se declaran.
+ */
+[data-seccion="hucha"] {
+  --brand: oklch(0.58 0.15 165);
+  --brand-2: oklch(0.64 0.13 215);
+  --brand-3: oklch(0.8 0.15 90);
+  --primary: var(--brand);
+  --ring: oklch(0.58 0.15 165 / 60%);
+}
+.dark [data-seccion="hucha"],
+.dark[data-seccion="hucha"] {
+  --brand: oklch(0.75 0.15 165);
+  --brand-2: oklch(0.74 0.12 215);
+  --brand-3: oklch(0.84 0.14 90);
+  --primary: var(--brand);
+  --ring: oklch(0.75 0.15 165 / 60%);
+}
+[data-seccion="forja"] {
+  --brand: oklch(0.62 0.2 38);
+  --brand-2: oklch(0.66 0.2 10);
+  --brand-3: oklch(0.78 0.16 70);
+  --primary: var(--brand);
+  --ring: oklch(0.62 0.2 38 / 60%);
+}
+.dark [data-seccion="forja"],
+.dark[data-seccion="forja"] {
+  --brand: oklch(0.74 0.17 45);
+  --brand-2: oklch(0.72 0.18 15);
+  --brand-3: oklch(0.83 0.15 75);
+  --primary: var(--brand);
+  --ring: oklch(0.74 0.17 45 / 60%);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

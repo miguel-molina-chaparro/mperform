@@ -10,9 +10,8 @@ import {
   Sigma,
   TrendingDown,
   TrendingUp,
-  type LucideIcon,
 } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import {
   Bar,
   BarChart,
@@ -39,6 +38,7 @@ import {
 } from "@/lib/estadisticas";
 import { HABITO_POR_KEY, type HabitoKey } from "@/components/habitos";
 import { PageHeader } from "@/components/page-header";
+import { StatCard } from "@/components/stat-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ChartContainer,
@@ -78,32 +78,6 @@ const RANGE_OPTIONS: { value: DateRangePreset; label: string }[] = [
 
 function habito(key: string) {
   return HABITO_POR_KEY[key as HabitoKey];
-}
-
-function StatCard({
-  icon: Icon,
-  label,
-  color,
-  children,
-}: {
-  icon: LucideIcon;
-  label: string;
-  color: string;
-  children: ReactNode;
-}) {
-  return (
-    <Card style={{ "--stat": color } as CSSProperties}>
-      <CardContent className="flex items-start gap-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[color-mix(in_oklch,var(--stat),transparent_85%)] text-[var(--stat)]">
-          <Icon className="size-5" />
-        </span>
-        <div className="min-w-0 space-y-1">
-          <p className="text-sm text-muted-foreground">{label}</p>
-          <div className="font-heading text-2xl font-bold tabular-nums">{children}</div>
-        </div>
-      </CardContent>
-    </Card>
-  );
 }
 
 function colorCorrelacion(valor: number) {
