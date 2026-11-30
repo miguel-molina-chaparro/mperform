@@ -6,7 +6,7 @@ Tiene tres secciones:
 
 - **Foco** (`/`): rendimiento diario y hábitos, con estadísticas, sugerencias e importación del Excel de rendimiento.
 - **Hucha** (`/ahorros`): ingresos, gastos por categoría y ahorro mensual, con análisis e importación/exportación del Excel de ahorros (mismas columnas A-R, fórmulas y acumulados).
-- **Forja** (`/gym`): seguimiento del gimnasio (en construcción).
+- **Forja** (`/gym`): registro de entrenos (ejercicios, series, repeticiones y peso), catálogo de ejercicios con descripción e imagen (`/gym/ejercicios`) y progreso con récords, gráficas y sugerencias de progresión (`/gym/progreso`). El catálogo inicial de 214 ejercicios se carga en la migración `20261130140000_gimnasio`. Las imágenes se guardan en la base de datos; para subirlas en lote, cada archivo debe llamarse como el ejercicio en minúsculas y con guiones (p. ej. `press-banca-plano-barra.png`), y desde el catálogo se puede descargar la lista completa de nombres.
 
 ## Requisitos
 

@@ -15,14 +15,14 @@ export function StatCard({
   children: ReactNode;
 }) {
   return (
-    <Card style={{ "--stat": color } as CSSProperties}>
-      <CardContent className="flex items-start gap-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[color-mix(in_oklch,var(--stat),transparent_85%)] text-[var(--stat)]">
+    <Card className="@container" style={{ "--stat": color } as CSSProperties}>
+      <CardContent className="flex items-start gap-4 @max-3xs:flex-col @max-3xs:gap-2">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[color-mix(in_oklch,var(--stat),transparent_85%)] text-[var(--stat)] @max-3xs:size-9">
           <Icon className="size-5" />
         </span>
         <div className="min-w-0 space-y-1">
-          <p className="text-sm text-muted-foreground">{label}</p>
-          <div className="font-heading text-2xl font-bold tabular-nums">{children}</div>
+          <p className="text-sm text-muted-foreground @max-3xs:text-xs">{label}</p>
+          <div className="font-heading text-2xl font-bold tabular-nums @max-3xs:text-xl">{children}</div>
         </div>
       </CardContent>
     </Card>

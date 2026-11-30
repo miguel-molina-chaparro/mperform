@@ -10,6 +10,9 @@ export type ActionResult<T = undefined> =
   | { ok: true; data: T }
   | { ok: false; message: string };
 
+/** Error de uso cuyo mensaje ya esta pensado para mostrarse tal cual. */
+export class ErrorUsuario extends Error {}
+
 type Mensajes = { noExiste?: string; duplicado?: string };
 
 // En produccion Next oculta el mensaje de los errores lanzados en una Server Action,
@@ -20,6 +23,10 @@ export function mensajeDeError(error: unknown, contexto: string, mensajes: Mensa
 
   if (error instanceof NoAutorizadoError) {
     log.warn(evento, { motivo: "sin_sesion" });
+    return error.message;
+  }
+  if (error instanceof ErrorUsuario) {
+    log.warn(evento, { motivo: "uso", mensaje: error.message });
     return error.message;
   }
   if (error instanceof z.ZodError) {

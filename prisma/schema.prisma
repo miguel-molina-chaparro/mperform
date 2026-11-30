@@ -51,3 +51,66 @@ model SavingsMonth {
 
   @@unique([anio, mes])
 }
+
+/// Ejercicio del catalogo del gimnasio. `grupos` son claves de grupo muscular; el primero es el principal.
+/// `medida` indica que se apunta en cada serie: "fuerza" (reps + kg), "tiempo" (segundos + kg) o "cardio" (minutos + km).
+model GymExercise {
+  id          String               @id @default(cuid())
+  nombre      String               @unique
+  grupos      String[]
+  medida      String               @default("fuerza")
+  descripcion String?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  imagen      GymExerciseImage?
+  usos        GymSessionExercise[]
+}
+
+/// Imagen del ejercicio en tabla aparte para no cargar los bytes al listar el catalogo.
+model GymExerciseImage {
+  exerciseId String      @id
+  exercise   GymExercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  datos      Bytes
+  tipo       String
+  updatedAt  DateTime    @updatedAt
+}
+
+/// Un dia de entreno.
+model GymSession {
+  id         String               @id @default(cuid())
+  fecha      DateTime             @db.Date
+  notas      String?
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+  ejercicios GymSessionExercise[]
+
+  @@index([fecha])
+}
+
+model GymSessionExercise {
+  id         String      @id @default(cuid())
+  sessionId  String
+  session    GymSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise   GymExercise @relation(fields: [exerciseId], references: [id], onDelete: Restrict)
+  orden      Int
+  notas      String?
+  series     GymSet[]
+
+  @@index([sessionId])
+  @@index([exerciseId])
+}
+
+/// Una serie. Segun la medida del ejercicio se usan reps/peso, segundos/peso o segundos/distancia (km).
+model GymSet {
+  id                String             @id @default(cuid())
+  sessionExerciseId String
+  sessionExercise   GymSessionExercise @relation(fields: [sessionExerciseId], references: [id], onDelete: Cascade)
+  orden             Int
+  reps              Int?
+  peso              Float?
+  segundos          Int?
+  distancia         Float?
+
+  @@index([sessionExerciseId])
+}

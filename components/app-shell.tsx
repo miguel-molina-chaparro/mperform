@@ -10,11 +10,13 @@ import {
   Home,
   Lightbulb,
   LineChart,
+  ListChecks,
   LogOut,
   Moon,
   PiggyBank,
   Sun,
   Target,
+  TrendingUp,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -39,7 +41,6 @@ type Seccion = {
   /** Color del icono cuando la seccion no esta activa. */
   color: string;
   items: NavItem[];
-  pronto?: boolean;
 };
 
 const SECCIONES: Seccion[] = [
@@ -77,8 +78,11 @@ const SECCIONES: Seccion[] = [
     href: "/gym",
     icon: Dumbbell,
     color: "oklch(0.68 0.19 40)",
-    items: [],
-    pronto: true,
+    items: [
+      { href: "/gym", label: "Entrenos", icon: Dumbbell, exact: true },
+      { href: "/gym/ejercicios", label: "Ejercicios", icon: ListChecks },
+      { href: "/gym/progreso", label: "Progreso", icon: TrendingUp },
+    ],
   },
 ];
 
@@ -154,19 +158,7 @@ function SelectorSeccion({ actual, className }: { actual: Seccion; className?: s
               <Icon className="size-4" />
             </span>
             <span className="flex min-w-0 flex-col leading-tight">
-              <span className="flex items-center gap-1.5 text-xs font-semibold sm:text-sm">
-                {seccion.label}
-                {seccion.pronto ? (
-                  <span
-                    className={cn(
-                      "rounded-full px-1.5 text-[9px] font-semibold uppercase tracking-wide max-sm:hidden",
-                      activa ? "bg-white/25" : "bg-muted text-muted-foreground",
-                    )}
-                  >
-                    Pronto
-                  </span>
-                ) : null}
-              </span>
+              <span className="text-xs font-semibold sm:text-sm">{seccion.label}</span>
               <span className={cn("text-[11px] max-sm:hidden", activa ? "text-white/80" : "text-muted-foreground")}>
                 {seccion.descripcion}
               </span>
